@@ -2,6 +2,7 @@
 	import { ArrowUpRight } from "@lucide/svelte";
 	import { PILLAR_SUMMARIES, PROFILE } from "#lib/data/portfolio.ts";
 	import type { PillarId } from "#lib/types.ts";
+	import resumePdf from "../assets/jhustiene-casey-dela-cruz-resume.pdf";
 
 	interface Props {
 		onSelectPillar: (pillar: PillarId) => void;
@@ -58,8 +59,29 @@
 						rel="noopener noreferrer"
 						class="inline-flex items-center gap-2 rounded-sm bg-[var(--color-cobalt)] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[var(--color-cobalt-hover)]"
 					>
-						LinkedIn Profile
+						See my LinkedIn
 						<ArrowUpRight class="h-4 w-4" aria-hidden="true" />
+					</a>
+					<!-- Download Resume -->
+					<a
+						href={resumePdf}
+						download="Jhustiene_Casey_Dela_Cruz_Resume.pdf"
+						class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-gray-900 hover:bg-gray-800 border border-blue-500/40 text-blue-300 font-semibold text-sm transition"
+					>
+						<svg
+							class="w-4 h-4"
+							fill="none"
+							stroke="currentColor"
+							viewBox="0 0 24 24"
+						>
+							<path
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								stroke-width="2"
+								d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"
+							/>
+						</svg>
+						Download Resume
 					</a>
 				</div>
 			</div>
