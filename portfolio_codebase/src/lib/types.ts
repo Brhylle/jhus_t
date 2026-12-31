@@ -75,7 +75,6 @@ export interface ProfileInfo {
 	portfolioUrl: string;
 	portfolioLabel: string;
 	email: string;
-	phone: string;
 	education: string;
 	year: number;
 }
