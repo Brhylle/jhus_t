@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { ArrowUpRight } from '@lucide/svelte';
-	import { PILLAR_SUMMARIES, PROFILE } from '#lib/data/portfolio.ts';
-	import type { PillarId } from '#lib/types.ts';
+	import { ArrowUpRight } from "@lucide/svelte";
+	import { PILLAR_SUMMARIES, PROFILE } from "#lib/data/portfolio.ts";
+	import type { PillarId } from "#lib/types.ts";
 
 	interface Props {
 		onSelectPillar: (pillar: PillarId) => void;
@@ -10,20 +10,29 @@
 	let { onSelectPillar }: Props = $props();
 
 	const snapshot = [
-		{ label: 'Education', value: 'BS Accountancy, PLP' },
-		{ label: 'Q1–Q2 2026 ROI', value: '+104.32%' },
-		{ label: 'Deposits Supported', value: 'P5.4M+' },
-		{ label: 'Credentials', value: '24 Logged' }
+		{ label: "Education", value: "BS Accountancy, PLP" },
+		{ label: "Q1–Q2 2026 ROI", value: "+104.32%" },
+		{ label: "Deposits Supported", value: "P5.4M+" },
+		{ label: "Credentials", value: "24 Logged" },
 	];
 </script>
 
-<section id="top" class="border-b border-[var(--color-rule)] bg-[var(--color-canvas)]">
+<section
+	id="top"
+	class="border-b border-[var(--color-rule)] bg-[var(--color-canvas)]"
+>
 	<div class="mx-auto max-w-6xl px-5 pt-16 pb-0 sm:px-8 sm:pt-24">
 		<!-- Asymmetric editorial intro -->
-		<div class="grid grid-cols-1 gap-12 pb-16 lg:grid-cols-12 lg:items-end lg:gap-10">
+		<div
+			class="grid grid-cols-1 gap-12 pb-16 lg:grid-cols-12 lg:items-end lg:gap-10"
+		>
 			<div class="lg:col-span-8">
-				<p class="mb-5 flex items-center gap-2.5 text-sm text-[var(--color-ink-secondary)]">
-					<span class="inline-block h-1.5 w-1.5 rounded-full bg-[var(--color-cobalt)]"></span>
+				<p
+					class="mb-5 flex items-center gap-2.5 text-sm text-[var(--color-ink-secondary)]"
+				>
+					<span
+						class="inline-block h-1.5 w-1.5 rounded-full bg-[var(--color-cobalt)]"
+					></span>
 					{PROFILE.statusBadge}
 				</p>
 
@@ -34,9 +43,12 @@
 					<span class="whitespace-nowrap">{PROFILE.lastName}</span>
 				</h1>
 
-				<p class="mt-6 max-w-xl text-base leading-relaxed font-normal text-[var(--color-ink-secondary)] sm:text-[17px]">
-					A multidisciplinary finance professional bridging accounting rigor, financial market
-					trading &amp; analysis, and market surveillance &amp; AML compliance.
+				<p
+					class="mt-6 max-w-xl text-base leading-relaxed font-normal text-[var(--color-ink-secondary)] sm:text-[17px]"
+				>
+					A multidisciplinary finance professional bridging accounting
+					rigor, financial market trading &amp; analysis, and market
+					surveillance &amp; AML compliance.
 				</p>
 
 				<div class="mt-8 flex flex-wrap items-center gap-4">
@@ -49,25 +61,24 @@
 						LinkedIn Profile
 						<ArrowUpRight class="h-4 w-4" aria-hidden="true" />
 					</a>
-					<a
-						href={PROFILE.portfolioUrl}
-						target="_blank"
-						rel="noopener noreferrer"
-						class="inline-flex items-center gap-1.5 border-b border-[var(--color-rule-strong)] py-2 text-sm font-medium text-[var(--color-ink)] transition hover:border-[var(--color-ink)]"
-					>
-						{PROFILE.portfolioLabel}
-						<ArrowUpRight class="h-3.5 w-3.5 text-[var(--color-ink-muted)]" aria-hidden="true" />
-					</a>
 				</div>
 			</div>
 
 			<!-- Right column: compact hairline dossier snapshot -->
 			<aside class="lg:col-span-4">
-				<dl class="divide-y divide-[var(--color-rule)] border-y border-[var(--color-rule)]">
+				<dl
+					class="divide-y divide-[var(--color-rule)] border-y border-[var(--color-rule)]"
+				>
 					{#each snapshot as row (row.label)}
-						<div class="flex items-baseline justify-between gap-4 py-3">
-							<dt class="text-xs text-[var(--color-ink-muted)]">{row.label}</dt>
-							<dd class="font-mono text-xs font-medium text-[var(--color-ink)] tabular-nums">
+						<div
+							class="flex items-baseline justify-between gap-4 py-3"
+						>
+							<dt class="text-xs text-[var(--color-ink-muted)]">
+								{row.label}
+							</dt>
+							<dd
+								class="font-mono text-xs font-medium text-[var(--color-ink)] tabular-nums"
+							>
 								{row.value}
 							</dd>
 						</div>
@@ -86,11 +97,17 @@
 					onclick={() => onSelectPillar(pillar.id)}
 					class="group cursor-pointer py-7 text-left transition md:px-7 md:first:pl-0 md:last:pr-0"
 				>
-					<div class="mb-2.5 flex items-baseline justify-between gap-3">
-						<span class="font-mono text-xs text-[var(--color-ink-muted)]">
+					<div
+						class="mb-2.5 flex items-baseline justify-between gap-3"
+					>
+						<span
+							class="font-mono text-xs text-[var(--color-ink-muted)]"
+						>
 							0{index + 1}
 						</span>
-						<span class="font-mono text-xs text-[var(--color-ink-secondary)]">
+						<span
+							class="font-mono text-xs text-[var(--color-ink-secondary)]"
+						>
 							{pillar.badge}
 						</span>
 					</div>
@@ -99,7 +116,9 @@
 					>
 						{pillar.title}
 					</h3>
-					<p class="mt-2 text-sm leading-relaxed text-[var(--color-ink-muted)]">
+					<p
+						class="mt-2 text-sm leading-relaxed text-[var(--color-ink-muted)]"
+					>
 						{pillar.summary}
 					</p>
 				</button>

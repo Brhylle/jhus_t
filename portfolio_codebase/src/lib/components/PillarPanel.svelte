@@ -47,7 +47,7 @@
 				</div>
 				<div class="lg:col-span-8">
 					<h4 class="text-base font-semibold text-[var(--color-ink)]">{exp.role}</h4>
-					<ul class="mt-3 space-y-2.5 text-sm leading-relaxed text-[var(--color-ink-secondary)]">
+					<ul class="mt-3 space-y-2.5 text-sm leading-relaxed text-[var(--color-ink-body)]">
 						{#each exp.bullets as bullet, idx (idx)}
 							<li class="flex gap-3">
 								<span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-[var(--color-ink-muted)]"></span>

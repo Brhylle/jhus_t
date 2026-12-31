@@ -4,36 +4,45 @@
 	--font-sans: 'Poppins', system-ui, -apple-system, sans-serif;
 	--font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
-	--color-canvas: #0b0c0e;
-	--color-band: #101216;
-	--color-surface: #14171c;
-	--color-rule: #23272f;
-	--color-rule-strong: #3c424e;
-	--color-ink: #f3f3ef;
-	--color-ink-secondary: #a7adb7;
-	--color-ink-muted: #767d89;
-	--color-cobalt: #2f6bff;
-	--color-cobalt-hover: #457cff;
+	/* KreiosLabs neutral carbon surfaces & hairline borders */
+	--color-canvas: #0d0d0d;
+	--color-band: #111111;
+	--color-surface: #161616;
+	--color-surface-elevated: #1a1a1a;
+	--color-rule: #262626;
+	--color-rule-strong: #3a3a3a;
+
+	/* KreiosLabs typography hierarchy */
+	--color-ink: #ffffff;
+	--color-ink-body: #cccccc;
+	--color-ink-secondary: #838fa0;
+	--color-ink-muted: #7a7a7a;
+	--color-ice: #c7ddff;
+
+	/* KreiosLabs azure accent */
+	--color-cobalt: #0083ff;
+	--color-cobalt-hover: #1f92ff;
+	--color-cobalt-soft: rgba(0, 132, 255, 0.24);
 }
 
 @layer base {
 	html {
 		background-color: var(--color-canvas);
-		color: var(--color-ink);
+		color: var(--color-ink-body);
 		font-family: var(--font-sans);
 	}
 
 	body {
 		background-color: var(--color-canvas);
-		color: var(--color-ink);
+		color: var(--color-ink-body);
 		font-family: var(--font-sans);
 		font-feature-settings: 'cv02', 'cv03', 'cv04';
 		text-rendering: optimizeLegibility;
 	}
 
 	::selection {
-		background-color: var(--color-cobalt);
-		color: #ffffff;
+		background-color: var(--color-cobalt-soft);
+		color: var(--color-ink);
 	}
 
 	:focus-visible {

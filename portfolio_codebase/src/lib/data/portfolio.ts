@@ -18,7 +18,6 @@ export const PROFILE: ProfileInfo = {
 	portfolioUrl: 'https://jhus-t.vercel.app/',
 	portfolioLabel: 'jhus-t.vercel.app',
 	email: 'delacruzjhustienecasey@gmail.com',
-	phone: '09922981747',
 	education: 'Pamantasan ng Lungsod ng Pasig • BS Accountancy',
 	year: 2026
 };
