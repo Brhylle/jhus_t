@@ -1,0 +1,48 @@
+@import 'tailwindcss';
+
+@theme {
+	--font-sans: 'Poppins', system-ui, -apple-system, sans-serif;
+	--font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+	--color-canvas: #0b0c0e;
+	--color-band: #101216;
+	--color-surface: #14171c;
+	--color-rule: #23272f;
+	--color-rule-strong: #3c424e;
+	--color-ink: #f3f3ef;
+	--color-ink-secondary: #a7adb7;
+	--color-ink-muted: #767d89;
+	--color-cobalt: #2f6bff;
+	--color-cobalt-hover: #457cff;
+}
+
+@layer base {
+	html {
+		background-color: var(--color-canvas);
+		color: var(--color-ink);
+		font-family: var(--font-sans);
+	}
+
+	body {
+		background-color: var(--color-canvas);
+		color: var(--color-ink);
+		font-family: var(--font-sans);
+		font-feature-settings: 'cv02', 'cv03', 'cv04';
+		text-rendering: optimizeLegibility;
+	}
+
+	::selection {
+		background-color: var(--color-cobalt);
+		color: #ffffff;
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--color-cobalt);
+		outline-offset: 2px;
+	}
+}
+
+.pillar-tab[data-state='active'] {
+	color: var(--color-ink);
+	border-bottom-color: var(--color-cobalt);
+}

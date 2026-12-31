@@ -1,0 +1,15 @@
+node_modules
+/.svelte-kit
+/build
+/.vercel
+/.output
+/test-results
+/playwright-report
+/blob-report
+/playwright/.cache
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+*.log
