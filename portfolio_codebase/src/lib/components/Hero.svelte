@@ -42,7 +42,7 @@
 
 	<div class="mx-auto max-w-6xl px-5 sm:px-8">
 		<div
-			class="grid items-center gap-12 py-12 lg:grid-cols-[24rem_1fr] lg:gap-16 lg:py-16"
+			class="grid items-center gap-12 py-12 lg:grid-cols-[22rem_1fr] lg:gap-16 lg:py-16"
 		>
 			<!-- Text comes first in the page, and sits on the right on large screens -->
 			<div class="min-w-0">
@@ -146,7 +146,7 @@
 							width="384"
 							height="480"
 							fetchpriority="high"
-							class="h-full w-full"
+							class="h-full w-full object-cover"
 						/>
 						<div
 							class="shade absolute inset-0"
@@ -158,34 +158,36 @@
 								aria-hidden="true"
 							></div>
 						{/key}
+					</div>
 
-						<div class="absolute inset-x-0 bottom-0 p-4">
-							<p
-								class="mb-2 font-mono text-[11px] tracking-widest text-white/70 uppercase"
-							>
-								Case file: {PROFILE.monogram} / {lens === "aml"
-									? "AML"
-									: lens === "trader"
-										? "Markets"
-										: "Accounting"}
-							</p>
-							<dl aria-live="polite">
-								{#each detail.highlights as item (item.label)}
-									<div
-										class="flex justify-between gap-3 border-t border-white/15 py-1.5 text-xs"
+					<div class="bg-[var(--color-surface)] p-4">
+						<p
+							class="mb-2 font-mono text-[11px] tracking-widest text-[var(--color-ink-secondary)] uppercase"
+						>
+							Case file: {PROFILE.monogram} / {lens === "aml"
+								? "AML"
+								: lens === "trader"
+									? "Markets"
+									: "Accounting"}
+						</p>
+						<dl aria-live="polite">
+							{#each detail.highlights as item (item.label)}
+								<div
+									class="flex justify-between gap-3 border-t border-[var(--color-rule)] py-1.5 text-xs"
+								>
+									<dt
+										class="text-[var(--color-ink-secondary)]"
 									>
-										<dt class="text-white/70">
-											{item.label}
-										</dt>
-										<dd
-											class="text-right font-mono font-semibold text-white"
-										>
-											{item.value}
-										</dd>
-									</div>
-								{/each}
-							</dl>
-						</div>
+										{item.label}
+									</dt>
+									<dd
+										class="text-right font-mono font-semibold text-[var(--color-ink)]"
+									>
+										{item.value}
+									</dd>
+								</div>
+							{/each}
+						</dl>
 					</div>
 				</div>
 			</figure>
@@ -307,9 +309,8 @@
 	.shade {
 		background: linear-gradient(
 			to bottom,
-			transparent 40%,
-			rgb(0 0 0 / 0.85) 68%,
-			rgb(0 0 0 / 0.96)
+			transparent 82%,
+			var(--color-surface)
 		);
 	}
 	.scan {
