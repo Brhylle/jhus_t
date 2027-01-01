@@ -95,4 +95,40 @@ test.describe('Portfolio E2E', () => {
 		await emailBtn.click();
 		await expect(page.locator('#contact').getByText('Copied!')).toBeVisible();
 	});
+
+	test('answers resume questions with retrieved sources and declines unsupported topics', async ({ page }) => {
+		await page.route('**/api/resume-chat', async (route) => {
+			const question = (route.request().postDataJSON() as { question: string }).question;
+			await route.fulfill({
+				json: question.includes('favorite movie')
+					? {
+							answer:
+								'I couldn’t find supporting information for that in the resume. Try asking about experience, education, skills, or credentials.',
+							sources: []
+						}
+					: {
+							answer:
+								'At Producers Savings Bank, Jhustiene supported account openings and KYC checks, and automated loan term-date calculations for about 2,000 records.',
+							sources: [
+								{
+									title: 'Internship — KYC, Risk & AMLA Compliance',
+									source: 'Resume · Market Surveillance & AML Analyst · Producers Savings Bank Corporation (Cainta, Rizal)'
+								}
+							]
+						}
+			});
+		});
+		await page.goto('/');
+		await page.getByRole('button', { name: 'Ask about my resume' }).click();
+
+		const chat = page.getByRole('dialog', { name: 'Resume assistant' });
+		await expect(chat).toBeVisible();
+		await chat.getByRole('button', { name: 'What did Jhustiene do at the bank?' }).click();
+		await expect(chat).toContainText('automated loan term-date calculations');
+		await expect(chat).toContainText('Resume · Market Surveillance & AML Analyst');
+
+		await chat.getByRole('textbox', { name: 'Ask about the resume' }).fill('What is his favorite movie?');
+		await chat.getByRole('button', { name: 'Send message' }).click();
+		await expect(chat).toContainText('I couldn’t find supporting information for that in the resume.');
+	});
 });

@@ -84,6 +84,11 @@ npm run preview     # Preview the production build locally
 npm run test:e2e    # Run Playwright end-to-end tests
 ```
 
+## Resume Chat (Gemini)
+The resume assistant retrieves relevant resume facts on the server and sends those facts with the question to Gemini. The API key is read only by the server; never add it to client-side code.
+
+For local development, copy `.env.example` to `.env` and set `GEMINI_API_KEY` to a key from Google AI Studio. `GEMINI_MODEL` is optional and defaults to `gemini-flash-latest`. For Vercel, add both variables in the project's Environment Variables settings and redeploy. The chat endpoint limits question length and applies a best-effort per-instance request limit; configure platform-level rate limiting for production traffic.
+
 ## Deploying to Vercel
 1. Push `portfolio_codebase/` to a GitHub repository.
 2. Import the repository in Vercel — SvelteKit is auto-detected and built with `@sveltejs/adapter-vercel`.

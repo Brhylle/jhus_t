@@ -6,6 +6,7 @@
 	import CredentialsVault from '#lib/components/CredentialsVault.svelte';
 	import ContactFooter from '#lib/components/ContactFooter.svelte';
 	import LightboxModal from '#lib/components/LightboxModal.svelte';
+	import ResumeChat from '#lib/components/ResumeChat.svelte';
 	import { DOCS_MEDIA } from '#lib/data/media.ts';
 	import { PROFILE } from '#lib/data/portfolio.ts';
 	import type { DocMediaItem, LightboxItem, PillarId } from '#lib/types.ts';
@@ -64,3 +65,4 @@
 	items={lightboxItems}
 	onSelectItem={(item) => (selectedItem = item)}
 />
+<ResumeChat />
